@@ -1,4 +1,4 @@
-FROM node:14-alpine3.14 AS build
+FROM node:16-alpine3.16 AS build
 
 WORKDIR /opt/node_app
 
@@ -10,7 +10,7 @@ ARG NODE_ENV=production
 COPY . .
 RUN yarn build:app:docker
 
-FROM nginx:stable-alpine
+FROM nginx:1.22.0-alpine
 RUN apk upgrade --no-cache
 
 COPY --from=build /opt/node_app/build /usr/share/nginx/html
