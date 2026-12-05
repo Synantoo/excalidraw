@@ -241,11 +241,15 @@ class CollabWrapper extends PureComponent<Props, CollabState> {
 
     this.isCollaborating = true;
 
-    const { default: socketIOClient }: any = await import(
+    const { io } = await import(
       /* webpackChunkName: "socketIoClient" */ "socket.io-client"
     );
 
-    this.portal.open(socketIOClient(SOCKET_SERVER), roomId, roomKey);
+    this.portal.open(
+      io(SOCKET_SERVER, { transports: ["websocket", "polling"] }),
+      roomId,
+      roomKey,
+    );
 
     if (existingRoomLinkData) {
       this.excalidrawAPI.resetScene();

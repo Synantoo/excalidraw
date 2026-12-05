@@ -1,3 +1,4 @@
+import type { Socket } from "socket.io-client";
 import {
   encryptAESGEM,
   SocketUpdateData,
@@ -13,7 +14,7 @@ import { trackEvent } from "../../analytics";
 
 class Portal {
   collab: CollabWrapper;
-  socket: SocketIOClient.Socket | null = null;
+  socket: Socket | null = null;
   socketInitialized: boolean = false; // we don't want the socket to emit any updates until it is fully initialized
   roomId: string | null = null;
   roomKey: string | null = null;
@@ -23,7 +24,7 @@ class Portal {
     this.collab = collab;
   }
 
-  open(socket: SocketIOClient.Socket, id: string, key: string) {
+  open(socket: Socket, id: string, key: string) {
     this.socket = socket;
     this.roomId = id;
     this.roomKey = key;

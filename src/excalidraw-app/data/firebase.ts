@@ -1,3 +1,4 @@
+import type { Socket } from "socket.io-client";
 import { getImportedKey } from "../data";
 import { createIV } from "./index";
 import { ExcalidrawElement } from "../../element/types";
@@ -108,7 +109,7 @@ const decryptElements = async (
   return JSON.parse(decodedData);
 };
 
-const firebaseSceneVersionCache = new WeakMap<SocketIOClient.Socket, number>();
+const firebaseSceneVersionCache = new WeakMap<Socket, number>();
 
 export const isSavedToFirebase = (
   portal: Portal,
@@ -186,7 +187,7 @@ export const saveToFirebase = async (
 export const loadFromFirebase = async (
   roomId: string,
   roomKey: string,
-  socket: SocketIOClient.Socket | null,
+  socket: Socket | null,
 ): Promise<readonly ExcalidrawElement[] | null> => {
   const store = getStore();
   let doc;
