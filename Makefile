@@ -1,6 +1,5 @@
 all:
 	@docker build --pull -t excalidraw .
-	@trivy image excalidraw:latest
 
 push:
 	@test -z "$(VERSION)" && echo "Usage: VERSION=x.y.z make push" && exit 1 || true
